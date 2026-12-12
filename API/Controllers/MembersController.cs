@@ -6,11 +6,10 @@ using API.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using API.Entities;
+using Microsoft.AspNetCore.Authorization;
 namespace API.Controllers
 {
-    [ApiController]
-    [Route("api/[controller]")]
-    public class MembersController(AppDbContext context) : ControllerBase
+    public class MembersController(AppDbContext context) : BaseApiController
     {
       
 
@@ -21,7 +20,7 @@ namespace API.Controllers
             var members = await context.Users.ToListAsync();
             return Ok(members);
         }
-
+        [Authorize]
         [HttpGet("{id}")]
         public async Task<ActionResult<AppUser>> GetMember(string id)
         {
@@ -29,16 +28,6 @@ namespace API.Controllers
             if (member == null) return NotFound();
             return Ok(member);
         }
-
-
-
-
-
-        
-
-
-
-
 
 
     
